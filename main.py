@@ -18,6 +18,7 @@ import json
 import os
 import re
 import ssl
+import urllib.error
 import urllib.request
 
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
@@ -50,8 +51,10 @@ def push(item):
         data=body, headers={"content-type": "application/json"}, method="POST")
     try:
         urllib.request.urlopen(req, timeout=30, context=CTX)
+    except urllib.error.HTTPError as exc:
+        print("PUSH_FAIL", exc.code, exc.read(300).decode("utf-8", "replace"))
     except Exception as exc:  # noqa: BLE001
-        print("PUSH_FAIL", type(exc).__name__)
+        print("PUSH_FAIL", type(exc).__name__, str(exc)[:200])
 
 
 def probe(cert):
