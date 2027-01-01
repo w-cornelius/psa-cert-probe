@@ -70,6 +70,8 @@ def probe(cert):
     st, html = fetch(f"https://certs.psacard.com/cert/{cert}")
     out["page_status"] = st
     if not st:
+        out["page_error"] = html  # the exception text
+    if not st:
         return out
     out["page_len"] = len(html)
     # Angular chunk URLs + any api-looking strings in the shell HTML
