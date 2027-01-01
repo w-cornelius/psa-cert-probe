@@ -8,5 +8,19 @@
   "input": "./input_schema.json",
   "storages": {
     "dataset": "./output_schema.json"
+  },
+  "permissions": {
+    "actorPermissionSet": {
+      "Id": "READ-WRITE-PERMISSIONS",
+      "Name": "Read and write permissions",
+      "Permissions": [
+        "READ-STORE",
+        "READ-RUN",
+        "READ-SCRAPE",
+        "READ-BUILD",
+        "WRITE-PLATFORM",
+        "WRITE-RUN"
+      ]
+    }
   }
 }
