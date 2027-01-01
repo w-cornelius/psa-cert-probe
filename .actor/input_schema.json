@@ -6,17 +6,28 @@
     "certs": {
       "title": "Cert numbers",
       "type": "array",
-      "items": { "type": "string" },
+      "items": {
+        "type": "string"
+      },
       "description": "PSA cert numbers to probe/verify",
       "editor": "json",
-      "prefill": ["1648005"]
+      "prefill": [
+        "1648005"
+      ]
     },
     "mode": {
       "title": "Mode",
       "type": "string",
-      "enum": ["probe", "verify"],
-      "enumTitles": ["Endpoint probe", "Verify certs"],
-      "default": "probe"
+      "enum": [
+        "probe",
+        "verify"
+      ],
+      "enumTitles": [
+        "Endpoint probe",
+        "Verify certs"
+      ],
+      "default": "probe",
+      "description": "probe = harvest page + endpoint candidates; verify = call discovered JSON endpoints"
     }
   },
   "required": []
