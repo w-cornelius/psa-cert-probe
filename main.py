@@ -55,7 +55,7 @@ def push(item):
         base = base[:-3]
     body = json.dumps(item).encode()
     req = urllib.request.Request(
-        base.rstrip("/") + "/v2/datasets/" + ds + "/records?token=" + tok,
+        base.rstrip("/") + "/v2/datasets/" + ds + "/items?token=" + tok,
         data=body, headers={"content-type": "application/json"}, method="POST")
     try:
         urllib.request.urlopen(req, timeout=30, context=CTX)
