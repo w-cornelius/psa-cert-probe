@@ -1,14 +1,12 @@
 {
   "actorSpecification": 1,
+  "actorId": "b4ksRNb9giwlFT16Z",
   "name": "psa-cert-probe",
-  "title": "PSA cert endpoint probe (proxyless)",
+  "title": "PSA cert probe (proxyless)",
   "version": "0.1",
   "dockerfile": "./Dockerfile",
-  "input": {
-    "schema": {
-      "actorSpecification": 1,
-      "inputSchema": "{\"actorSpecification\":1,\"version\":1,\"inputSchema\":{\"type\":\"object\",\"properties\":{\"certs\":{\"type\":\"array\",\"title\":\"Cert numbers\",\"default\":[\"1648005\"]},\"mode\":{\"type\":\"string\",\"title\":\"mode\",\"default\":\"probe\"}},\"required\":[]}}",
-      "outputSchema": "{\"actorSpecification\":1,\"version\":1,\"outputSchema\":{\"type\":\"object\",\"properties\":{}}}"
-    }
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./output_schema.json"
   }
 }

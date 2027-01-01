@@ -1,0 +1,10 @@
+{
+  "title": "PSA cert probe output",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "cert": { "type": "string", "title": "Cert number" },
+    "mode": { "type": "string", "title": "Mode" }
+  },
+  "required": ["cert"]
+}
