@@ -41,13 +41,21 @@ def fetch(url, timeout=45):
 
 def push(item):
     ds = os.environ.get("APIFY_DEFAULT_DATASET_ID")
-    tok = os.environ.get("APIFY_TOKEN")
+    # Platform now injects a session-scoped base URL + access token; the
+    # legacy api.apify.com + APIFY_TOKEN form is the fallback.
+    base = (os.environ.get("ACTOR_API_BASE_URL")
+            or os.environ.get("APIFY_API_BASE_URL")
+            or "https://api.apify.com")
+    tok = (os.environ.get("ACTOR_ACCESS_TOKEN")
+           or os.environ.get("APIFY_TOKEN"))
     if not ds or not tok:
         print("NO_DATASET_ENV", json.dumps(item)[:500])
         return
+    if base.endswith("/v2"):
+        base = base[:-3]
     body = json.dumps(item).encode()
     req = urllib.request.Request(
-        "https://api.apify.com/v2/datasets/" + ds + "/records?token=" + tok,
+        base.rstrip("/") + "/v2/datasets/" + ds + "/records?token=" + tok,
         data=body, headers={"content-type": "application/json"}, method="POST")
     try:
         urllib.request.urlopen(req, timeout=30, context=CTX)
