@@ -20,11 +20,13 @@
       "type": "string",
       "enum": [
         "probe",
-        "verify"
+        "verify",
+        "nettest"
       ],
       "enumTitles": [
         "Endpoint probe",
-        "Verify certs"
+        "Verify certs",
+        "Egress nettest"
       ],
       "default": "probe",
       "description": "probe = harvest page + endpoint candidates; verify = call discovered JSON endpoints"
