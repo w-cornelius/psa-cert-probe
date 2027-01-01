@@ -110,6 +110,14 @@ def verify(cert):
     return res
 
 
+def mode_pre(inp):
+    try:
+        raw = os.environ.get("ACTOR_INPUT") or os.environ.get("APIFY_INPUT") or "{}"
+        return str(json.loads(raw).get("mode") or "")
+    except Exception:  # noqa: BLE001
+        return ""
+
+
 def main():
     inp = {}
     raw = os.environ.get("ACTOR_INPUT") or os.environ.get("APIFY_INPUT") or ""
@@ -130,6 +138,13 @@ def main():
                     inp = json.loads(body)
                 except Exception:  # noqa: BLE001
                     inp = {}
+    if mode_pre(inp) == "nettest":
+        for u in ("https://example.com/", "https://www.google.com/",
+                  "https://certs.psacard.com/", "https://api.apify.com/"):
+            st, body = fetch(u, timeout=20)
+            push({"mode": "nettest", "url": u, "status": st,
+                  "peek": (body[:80] if isinstance(body, str) else str(body))})
+        return
     certs = [str(c) for c in inp.get("certs") or ["1648005"]]
     mode = str(inp.get("mode") or "probe")
     for cert in certs:

@@ -11,15 +11,16 @@
   },
   "permissions": {
     "actorPermissionSet": {
-      "Id": "READ-WRITE-PERMISSIONS",
-      "Name": "Read and write permissions",
+      "Id": "UNVERSIONED",
+      "Name": "Unversioned",
       "Permissions": [
         "READ-STORE",
         "READ-RUN",
         "READ-SCRAPE",
         "READ-BUILD",
         "WRITE-PLATFORM",
-        "WRITE-RUN"
+        "WRITE-RUN",
+        "READ-INTERNET"
       ]
     }
   }
